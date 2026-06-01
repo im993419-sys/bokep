@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>HamzyStore – 6 Produk Unggulan + Pre-Order</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #050b14 0%, #0a1424 100%);
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      padding: 40px 24px;
+      position: relative;
+    }
+
+    /* Background grid & glow */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 20% 30%, rgba(0, 180, 255, 0.08) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .pulse-ball-bg {
+      position: fixed;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(45,212,191,0.15), rgba(0,0,0,0));
+      border-radius: 50%;
+      filter: blur(60px);
+      pointer-events: none;
+      z-index: 0;
+      top: 20%;
+      right: 10%;
+      animation: pulseBg 4s infinite alternate;
+    }
+    @keyframes pulseBg {
+      0% { opacity: 0.3; transform: scale(0.9); }
+      100% { opacity: 0.7; transform: scale(1.2); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .store-name {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffffff, #2dd4bf, #3b82f6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+    .header h1 {
+      font-size: 2.5rem;
+      background: linear-gradient(120deg, #ffffff, #2dd4bf);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+    .header p {
+      color: #94a3b8;
+      margin-top: 8px;
+    }
+
+    /* Grid produk */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+      margin-bottom: 60px;
+    }
+
+    /* Kartu produk */
+    .card {
+      background: rgba(10, 25, 40, 0.65);
+      backdrop-filter: blur(12px);
+      border-radius: 48px;
+      border: 1px solid rgba(45, 212, 191, 0.4);
+      padding: 28px 24px;
+      transition: 0.3s;
+      text-align: center;
+      box-shadow: 0 15px 35px -12px rgba(0,0,0,0.4);
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: #2dd4bf;
+      box-shadow: 0 25px 40px -12px rgba(0,180,255,0.3);
+    }
+
+    .product-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffffff, #2dd4bf, #3b82f6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(45, 212, 191, 0.15);
+      border: 1px solid #2dd4bf;
+      border-radius: 60px;
+      padding: 4px 16px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #2dd4bf;
+      margin-bottom: 18px;
+      backdrop-filter: blur(4px);
+    }
+
+    .special-text {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #facc15;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .price-label {
+      color: #94a3b8;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+
+    .price-value {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #facc15;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .price-per {
+      color: #b0d0f0;
+      font-size: 0.75rem;
+      margin-bottom: 20px;
+    }
+
+    .availability {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      background: #2dd4bf;
+      border-radius: 50%;
+      animation: pulseSoft 1.2s infinite ease-in-out;
+      box-shadow: 0 0 6px #2dd4bf;
+    }
+    @keyframes pulseSoft {
+      0% { transform: scale(0.9); opacity: 0.7; box-shadow: 0 0 0 0 #2dd4bf80; }
+      70% { transform: scale(1.2); opacity: 1; box-shadow: 0 0 0 8px #2dd4bf00; }
+      100% { transform: scale(0.9); opacity: 0.7; }
+    }
+    .availability span {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #d0e4ff;
+    }
+
+    .order-btn {
+      background: linear-gradient(95deg, #0f5b7a, #0e7490);
+      border: none;
+      width: 100%;
+      padding: 12px 0;
+      border-radius: 60px;
+      color: white;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(0,180,255,0.2);
+    }
+    .order-btn:hover {
+      transform: translateY(-2px);
+      background: #0c8599;
+      box-shadow: 0 8px 20px rgba(0,180,255,0.3);
+    }
+
+    /* Gaya untuk badge-open, hero, description */
+    .badge-open {
+      display: inline-block;
+      background: rgba(45, 212, 191, 0.15);
+      border: 1px solid #2dd4bf;
+      border-radius: 60px;
+      padding: 6px 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #2dd4bf;
+      margin-bottom: 20px;
+      backdrop-filter: blur(4px);
+    }
+    .hero {
+      text-align: center;
+      margin: 30px 0 40px;
+    }
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      background: linear-gradient(120deg, #ffffff, #48cae4, #2dd4bf);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 16px;
+    }
+    .hero .tagline {
+      font-size: 1.2rem;
+      color: #a0c0e0;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .description {
+      background: rgba(10, 25, 40, 0.5);
+      backdrop-filter: blur(12px);
+      border-radius: 32px;
+      padding: 32px 28px;
+      margin: 40px 0;
+      border: 1px solid rgba(45, 212, 191, 0.25);
+      text-align: center;
+    }
+    .description p {
+      font-size: 1.1rem;
+      color: #d0e4ff;
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ========== PRE-ORDER SECTION (MODERN, TIDAK BAKU) ========== */
+    .preorder-section {
+      margin: 40px 0 40px;
+      background: rgba(10, 30, 45, 0.55);
+      backdrop-filter: blur(12px);
+      border-radius: 40px;
+      border: 1px solid rgba(45, 212, 191, 0.4);
+      padding: 36px 28px;
+      transition: 0.3s;
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.4);
+    }
+    .preorder-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .preorder-header h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(120deg, #ffffff, #2dd4bf, #3b82f6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+    }
+    .preorder-header p {
+      color: #b0d0f0;
+      margin-top: 8px;
+      font-size: 0.95rem;
+    }
+    .preorder-form {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .form-group {
+      flex: 1;
+      min-width: 200px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #caf0f8;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 12px 18px;
+      background: rgba(0, 20, 30, 0.75);
+      border: 1px solid rgba(45, 212, 191, 0.5);
+      border-radius: 30px;
+      color: white;
+      font-size: 1rem;
+      transition: 0.2s;
+      outline: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: #2dd4bf;
+      box-shadow: 0 0 0 3px rgba(45,212,191,0.2);
+    }
+    .form-group textarea {
+      resize: vertical;
+      border-radius: 24px;
+    }
+    .btn-preorder {
+      background: linear-gradient(95deg, #0f766e, #14b8a6);
+      border: none;
+      padding: 14px 32px;
+      border-radius: 60px;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: auto;
+      margin: 8px auto 0;
+    }
+    .btn-preorder:hover {
+      transform: scale(1.02);
+      background: #0f766e;
+      box-shadow: 0 8px 18px rgba(15,118,110,0.5);
+    }
+
+    @media (max-width: 700px) {
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+      .product-title {
+        font-size: 1.8rem;
+      }
+      .price-value {
+        font-size: 2rem;
+      }
+      body {
+        padding: 24px 16px;
+      }
+      .store-name {
+        font-size: 1.4rem;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      .description {
+        padding: 24px 20px;
+      }
+      .preorder-section {
+        padding: 24px 20px;
+      }
+      .preorder-header h2 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="pulse-ball-bg"></div>
+<div class="container">
+  <div class="header">
+    <div class="store-name">✦ HamzyStore ✦</div>
+    <h1>✨ Pilih Produk Unggulan ✨</h1>
+    <p>Kualitas terbaik, harga bersaing, garansi penuh</p>
+  </div>
+
+  <!-- Badge OPEN -->
+  <div style="text-align: center;">
+    <div class="badge-open">⚡ OPEN – SIAP MELAYANI ⚡</div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <h1>DIGITAL SERVICES STORE</h1>
+    <div class="tagline">Solusi Digital Terlengkap</div>
+  </div>
+
+  <!-- Deskripsi -->
+  <div class="description">
+    <p>Kebutuhan WhatsApp, Panel, APK Bug dan layanan digital lainnya.<br>Terpercaya, cepat, dan bergaransi penuh.</p>
+  </div>
+
+  <!-- 6 Produk -->
+  <div class="products-grid">
+    <!-- 1. Murbuild -->
+    <div class="card" data-product-name="Murbuild" data-product-price="Rp15.000">
+      <div class="product-title">Murbuild</div>
+      <div class="badge">MURAH</div>
+      <div class="special-text">HARGASPESIAL</div>
+      <div class="price-label">HARGA</div>
+      <div class="price-value">Rp15.000</div>
+      <div class="price-per">Per paket</div>
+      <div class="availability">
+        <div class="pulse-dot"></div>
+        <span>Tersedia</span>
+      </div>
+      <button class="order-btn">Order →</button>
+    </div>
+
+    <!-- 2. Panel Pterodactyl -->
+    <div class="card" data-product-name="Panel Pterodactyl" data-product-price="Rp1.000/GB">
+      <div class="product-title">Panel</div>
+      <div class="badge">HOT</div>
+      <div class="special-text">RAM CUSTOM</div>
+      <div class="price-label">HARGA</div>
+      <div class="price-value">Rp1.000</div>
+      <div class="price-per">Per GB</div>
+      <div class="availability">
+        <div class="pulse-dot"></div>
+        <span>Tersedia</span>
+      </div>
+      <button class="order-btn">Order →</button>
+    </div>
+
+    <!-- 3. APK Holow Execution -->
+    <div class="card" data-product-name="APK Holow Execution" data-product-price="Rp55.000">
+      <div class="product-title">Holow</div>
+      <div class="badge">VIP</div>
+      <div class="special-text">PREMIUM</div>
+      <div class="price-label">HARGA</div>
+      <div class="price-value">Rp55.000</div>
+      <div class="price-per">Per lisensi</div>
+      <div class="availability">
+        <div class="pulse-dot"></div>
+        <span>Tersedia</span>
+      </div>
+      <button class="order-btn">Order →</button>
+    </div>
+
+    <!-- 4. WhatsApp Sender -->
+    <div class="card" data-product-name="WhatsApp Sender" data-product-price="Rp25.000">
+      <div class="product-title">WA Sender</div>
+      <div class="badge">BLAST</div>
+      <div class="special-text">UNLIMITED</div>
+      <div class="price-label">HARGA</div>
+      <div class="price-value">Rp25.000</div>
+      <div class="price-per">Per bulan</div>
+      <div class="availability">
+        <div class="pulse-dot"></div>
+        <span>Tersedia</span>
+      </div>
+      <button class="order-btn">Order →</button>
+    </div>
+
+    <!-- 5. All Base Bug -->
+    <div class="card" data-product-name="All Base Bug" data-product-price="Rp15.000">
+      <div class="product-title">Base Bug</div>
+      <div class="badge">HOT</div>
+      <div class="special-text">APK BUG</div>
+      <div class="price-label">HARGA</div>
+      <div class="price-value">Rp15.000</div>
+      <div class="price-per">Per paket</div>
+      <div class="availability">
+        <div class="pulse-dot"></div>
+        <span>Tersedia</span>
+      </div>
+      <button class="order-btn">Order →</button>
+    </div>
+
+    <!-- 6. Murbuild Private -->
+    <div class="card" data-product-name="Murbuild Private" data-product-price="Rp50.000">
+      <div class="product-title">Private APK</div>
+      <div class="badge">PREMIUM</div>
+      <div class="special-text">FULL AKSES</div>
+      <div class="price-label">HARGA</div>
+      <div class="price-value">Rp50.000</div>
+      <div class="price-per">Seumur hidup</div>
+      <div class="availability">
+        <div class="pulse-dot"></div>
+        <span>Tersedia</span>
+      </div>
+      <button class="order-btn">Order →</button>
+    </div>
+  </div>
+
+  <!-- Pre-Order Section (Modern, tidak baku, tanpa nomor WA buyer) -->
+  <div class="preorder-section" id="preorder">
+    <div class="preorder-header">
+      <h2>✦ Pre-Order ✦</h2>
+      <p>Mau produk yang belum tersedia? Atau request custom? Isi aja di bawah, nanti admin kita chat via WhatsApp.</p>
+    </div>
+    <form id="preorderForm" class="preorder-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nama kamu</label>
+          <input type="text" id="poName" placeholder="contoh: Rizky" required>
+        </div>
+        <div class="form-group">
+          <label>Produk yang diinginkan</label>
+          <select id="poProduct">
+            <option value="Panel Pterodactyl">Panel Pterodactyl (RAM custom)</option>
+            <option value="APK Holow Execution">APK Holow Execution (role apa saja)</option>
+            <option value="Murbuild APK Private">Murbuild APK Private</option>
+            <option value="Custom / Lainnya">Custom / Lainnya (tulis di catatan)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Spesifikasi / jumlah</label>
+        <input type="text" id="poSpec" placeholder="misal: 4GB RAM / Perma VIP">
+      </div>
+      <div class="form-group">
+        <label>Catatan tambahan (opsional)</label>
+        <textarea id="poNote" rows="2" placeholder="Tulis detail pesanan atau request lain..."></textarea>
+      </div>
+      <div style="text-align: center;">
+        <button type="submit" class="btn-preorder">📦 Kirim Pre-Order via WhatsApp</button>
+      </div>
+    </form>
+  </div>
+
+</div>
+
+<script>
+  // Konfigurasi nomor WhatsApp admin (ganti dengan nomor Anda)
+  const waNumber = "6285795811072";
+
+  function openWA(message) {
+    window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`, '_blank');
+  }
+
+  // Tombol Order di setiap produk
+  const orderButtons = document.querySelectorAll('.order-btn');
+  orderButtons.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const card = btn.closest('.card');
+      const productName = card.getAttribute('data-product-name') || "Produk";
+      const productPrice = card.getAttribute('data-product-price') || "Harga tertera";
+      const message = `Halo admin, saya tertarik dengan produk *${productName}* (${productPrice}). Mohon info lebih lanjut.`;
+      openWA(message);
+      e.stopPropagation();
+    });
+  });
+
+  // Pre-Order Form handler (tanpa nomor WA buyer)
+  const preorderForm = document.getElementById('preorderForm');
+  preorderForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('poName').value.trim();
+    const product = document.getElementById('poProduct').value;
+    const spec = document.getElementById('poSpec').value.trim();
+    const note = document.getElementById('poNote').value.trim();
+
+    if (!name) {
+      alert("Nama kamu wajib diisi ya!");
+      return;
+    }
+
+    let message = `*PRE-ORDER*%0A`;
+    message += `Nama: ${name}%0A`;
+    message += `Produk: ${product}%0A`;
+    if (spec) message += `Spesifikasi: ${spec}%0A`;
+    if (note) message += `Catatan: ${note}%0A`;
+    message += `%0A Mohon diproses, makasih!`;
+
+    openWA(message);
+  });
+</script>
+</body>
+</html>
